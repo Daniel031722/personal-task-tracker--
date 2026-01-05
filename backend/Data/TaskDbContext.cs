@@ -8,5 +8,8 @@ namespace TaskApi.Data
         public TaskDbContext(DbContextOptions<TaskDbContext> options) : base(options) { }
 
         public DbSet<TaskItem> Tasks { get; set; }
+        
+        // --- THIS WAS MISSING! ---
+        public DbSet<User> Users { get; set; } 
     }
 }
