@@ -563,7 +563,7 @@ const Analysis: React.FC = () => {
                     cy="50%"
                     outerRadius={100}
                     dataKey="count"
-                    label={({priority, count}) => `${priority}: ${count}`}
+                    label={({ priority, count }: any) => `${priority}: ${count}`}
                     labelLine={false}
                   >
                     {analytics?.priorityDistribution.map((entry, index) => (
@@ -647,6 +647,7 @@ const Analysis: React.FC = () => {
                   { metric: 'Quality', value: 85 }
                 ]}>
                   <PolarGrid />
+                  {/* @ts-ignore */}
                   <PolarAngleAxis dataKey="metric" />
                   <PolarRadiusAxis domain={[0, 100]} />
                   <Radar

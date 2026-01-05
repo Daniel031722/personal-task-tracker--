@@ -8,7 +8,7 @@ import { LogIn, Sparkles, CheckCircle, Mail, Lock, Eye, EyeOff, User } from "luc
 
 type BackendResponse = {
   success: boolean;
-  jwt?: string;
+  token?: string;
   user?: { name?: string; email?: string; profile_picture?: string };
   message?: string;
 };
@@ -45,10 +45,10 @@ const AuthPage: React.FC = () => {
       const res = await axios.post<BackendResponse>("http://localhost:8080/api/auth/google", { 
         Token: token 
       });
-      if (res.data?.success && res.data.jwt) {
-        localStorage.setItem("authToken", res.data.jwt);
+      if (res.data?.success && res.data.token) {
+        localStorage.setItem("authToken", res.data.token);
         localStorage.setItem("user", JSON.stringify(res.data.user ?? {}));
-        window.location.href = '/home';
+        navigate('/');
       } else {
         setError(res.data?.message || "Authentication failed");
       }
@@ -58,7 +58,7 @@ const AuthPage: React.FC = () => {
         console.log("Decoded Google token (dev only):", payload);
         localStorage.setItem("authToken", token);
         localStorage.setItem("user", JSON.stringify({ name: payload.name, email: payload.email, picture: payload.picture }));
-        window.location.href = '/home';
+        navigate('/');
       } catch (decodeErr) {
         setError("Login failed (backend unreachable and token decode failed).");
       }
@@ -130,10 +130,10 @@ const AuthPage: React.FC = () => {
           setSuccess("Account created successfully! Please login.");
           setAuthMode('login');
           setFormData({ username: '', email: '', password: '', confirmPassword: '', fullName: '' });
-        } else if (res.data.jwt) {
-          localStorage.setItem("authToken", res.data.jwt);
+        } else if (res.data.token) {
+          localStorage.setItem("authToken", res.data.token);
           localStorage.setItem("user", JSON.stringify(res.data.user ?? {}));
-          window.location.href = '/home';
+          navigate('/');
         }
       } else {
         setError(res.data?.message || `${authMode === 'login' ? 'Login' : 'Registration'} failed`);
